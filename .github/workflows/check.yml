@@ -32,7 +32,7 @@ jobs:
           DATES: '2026-12-05'  # leeg = elke week automatisch de eerstvolgende WEEKDAY; datum voorbij = pauze
           WEEKDAY: '5'       # 5 = zaterdag
           TIME_FROM: '10:00'
-          TIME_TO: '15:00'
+          TIME_TO: '14:30'
           COURSES: 'rood,geel,blauw'
           MIN_PLAYERS: '1'
           LOOP_MINUTES: '120'    # één run kijkt 2 uur door ...

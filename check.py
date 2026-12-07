@@ -21,6 +21,7 @@ TIME_FROM = os.environ.get("TIME_FROM", "11:15")
 TIME_TO = os.environ.get("TIME_TO", "13:45")
 COURSES = [c.strip().lower() for c in os.environ.get("COURSES", "rood,geel,blauw").split(",") if c.strip()]
 MIN_PLAYERS = int(os.environ.get("MIN_PLAYERS", "1"))
+HOLES = int(os.environ.get("HOLES", "9"))  # 18 = alleen tijden die als 18 holes te boeken zijn
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 # GitHub start geplande runs vaak maar eens per uur; daarom blijft één run een tijd doorkijken.
 LOOP_MINUTES = int(os.environ.get("LOOP_MINUTES", "0"))
@@ -57,6 +58,8 @@ def available_slots(date):
             start = t["sttTimeFrom"]
             free = t["sttMaxPlayers"] - t.get("playerCount", 0)
             if not lo <= start <= hi or free < MIN_PLAYERS:
+                continue
+            if HOLES == 18 and not t.get("sttCrlNrNext"):
                 continue
             holes = "9 holes"
             if t.get("sttCrlNrNext"):
@@ -109,6 +112,8 @@ def main():
 
     state = json.load(open(STATE_FILE)) if os.path.exists(STATE_FILE) else {}
     window = f"{', '.join(dates)} tussen {TIME_FROM} en {TIME_TO} ({', '.join(COURSES) or 'alle lussen'})"
+    if HOLES == 18:
+        window += ", alleen 18 holes"
     # Nieuwe datum, tijdvak of lussen (of eerste run): een overzicht sturen, niet elke tijd als "nieuw".
     first_run = state.get("dates") != dates or state.get("window", window) != window
     seen = {} if first_run else state.get("slots", {})

@@ -20,8 +20,8 @@ jobs:
         run: |
           mkdir -p /tmp/o
           cp -r state /tmp/o/ 2>/dev/null || echo "geen state" > /tmp/o/no-state.txt
-          curl -sS "https://delfland.baan.intogolf.nl/api/igg?date=2026-11-28&locNr=29" -o /tmp/o/igg-2026-11-28.json -w '%{http_code}\n' > /tmp/o/igg-status.txt
-          curl -sS "https://delfland.baan.intogolf.nl/api/igg?date=2026-11-28&locNr=30" -o /tmp/o/igg-loc30-2026-11-28.json
+          curl -sS "https://delfland.baan.intogolf.nl/api/igg?date=2026-12-12&locNr=29" -o /tmp/o/igg-2026-12-12.json -w '%{http_code}\n' > /tmp/o/igg-status.txt
+          curl -sS "https://delfland.baan.intogolf.nl/api/igg?date=2026-12-12&locNr=30" -o /tmp/o/igg-loc30-2026-12-12.json
           curl -sS https://ntfy.sh/v1/account -o /tmp/o/ntfy-account.json -w '%{http_code}\n' > /tmp/o/ntfy-status.txt
           curl -sS https://ntfy.sh/v1/config -o /tmp/o/ntfy-config.json || true
           echo "topic-lengte: ${#NTFY_TOPIC}" > /tmp/o/topic.txt
